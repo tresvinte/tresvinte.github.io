@@ -1,2 +1,5 @@
-# TR-SVINTE-
-É um site com intuito de hospedar projetos de uma marca educacional cristã, dentre esses camisetas como forma inicial do projeto 
+# TRESVINTE FLUGHAUS — The Last Flight
+
+Site da coleção THE LAST FLIGHT da TRÊSVINTE (320).
+
+Abra o arquivo `index.html` no navegador para ver o site.
