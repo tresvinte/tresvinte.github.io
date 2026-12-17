@@ -11,6 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TRÊSVINTE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   html,body{margin:0;height:100%;background:#121110}
   body{font-family:Georgia,'Times New Roman',serif;color:#e8d5b0}
@@ -41,10 +42,8 @@
     document.getElementById('splash').style.display = 'none';
   }
   document.getElementById('open').addEventListener('click', openApp);
-  // Veio do atalho da tela inicial: entra direto, em tela cheia, sem barra do navegador.
-  if (window.matchMedia('(display-mode: standalone)').matches || location.search.indexOf('go=1') > -1) {
-    openApp();
-  }
+  // Entra direto no app, dentro desta página, em tela cheia.
+  openApp();
 </script>
 </body>
 </html>
