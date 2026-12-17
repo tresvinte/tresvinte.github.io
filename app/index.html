@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRÊSVINTE 320</title>
+<link rel="icon" type="image/png" href="/app-icon.png">
+<link rel="apple-touch-icon" href="/app-icon.png">
+<link rel="manifest" href="/app/manifest.json">
+<meta name="theme-color" content="#121110">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TRÊSVINTE">
+<style>
+  body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#121110;color:#e8d5b0;font-family:Georgia,'Times New Roman',serif;text-align:center;padding:24px}
+  img{width:150px;height:150px;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+  h1{margin:0;font-size:30px;letter-spacing:4px;color:#c9a35c}
+  p{margin:0;color:#b8a888;font-size:15px}
+  a{display:inline-block;margin-top:8px;padding:15px 34px;border:1px solid #c9a35c;color:#121110;background:linear-gradient(135deg,#e8d5b0,#c9a35c);text-decoration:none;font-size:17px;letter-spacing:1px;border-radius:4px}
+  .hint{font-size:13px;color:#8a7c5f;max-width:320px;line-height:1.5}
+</style>
+</head>
+<body>
+  <img src="/app-icon.png" alt="TRÊSVINTE 320">
+  <h1>TRÊSVINTE</h1>
+  <p>Vista sua identidade. Encontre sua altitude.</p>
+  <a id="open" href="https://script.google.com/macros/s/AKfycbzeEgIvBp5X4BEP2lvLxMP3fuebh2yRUEVvrmZXGA8RPS0pnp61kogoqi6X5E7HBg0F/exec">Abrir o app</a>
+  <p class="hint">Pra deixar na tela inicial com este ícone: três pontinhos do Chrome &gt; Adicionar à tela inicial.</p>
+<script>
+  // Se já veio do atalho (standalone) ou com ?go=1, entra direto no app.
+  if (window.matchMedia('(display-mode: standalone)').matches || location.search.indexOf('go=1') > -1) {
+    location.replace(document.getElementById('open').href);
+  }
+</script>
+</body>
+</html>
