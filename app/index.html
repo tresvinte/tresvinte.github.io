@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TRÊSVINTE 320</title>
 <link rel="icon" type="image/png" href="/app-icon.png">
 <link rel="apple-touch-icon" href="/app-icon.png">
 <link rel="manifest" href="/app/manifest.json">
@@ -12,38 +11,660 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TRÊSVINTE">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>TRÊSVINTE 320 — App Compartilhado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#121110}
-  body{font-family:Georgia,'Times New Roman',serif;color:#e8d5b0}
-  #splash{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;box-sizing:border-box}
-  #splash img{width:150px;height:150px;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
-  h1{margin:0;font-size:30px;letter-spacing:4px;color:#c9a35c}
-  p{margin:0;color:#b8a888;font-size:15px}
-  button{margin-top:8px;padding:15px 34px;border:1px solid #c9a35c;color:#121110;background:linear-gradient(135deg,#e8d5b0,#c9a35c);font-family:inherit;font-size:17px;letter-spacing:1px;border-radius:4px;cursor:pointer}
-  .hint{font-size:13px;color:#8a7c5f;max-width:320px;line-height:1.5}
-  #frame{display:none;position:fixed;inset:0;width:100%;height:100%;border:0;background:#121110}
+:root{
+  --carvao:#14120f; --carvao2:#1d1a15; --carvao3:#26221b;
+  --bronze:#c9a35c; --bronze2:#e6c887; --bronze-dim:#8a7142;
+  --creme:#f3ead9; --creme-dim:#b8ab90; --linha:#3a342a;
+  --verde:#7fb069; --vermelho:#c96f5c;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--carvao);color:var(--creme);font-family:Inter,system-ui,sans-serif;
+  min-height:100vh;overflow-x:hidden;padding-bottom:92px}
+.serif{font-family:"Playfair Display",Georgia,serif}
+
+/* 320 em contorno flutuando ao fundo */
+.big320{position:fixed;right:-30px;top:70px;font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:230px;line-height:1;color:transparent;
+  -webkit-text-stroke:1px rgba(201,163,92,.16);pointer-events:none;z-index:0;
+  animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(22px) rotate(1deg)}}
+
+header{position:relative;z-index:2;text-align:center;padding:26px 16px 8px}
+.logo{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:52px;letter-spacing:2px;color:var(--creme)}
+.logo .star{color:var(--bronze);font-size:30px;vertical-align:super}
+.logo-line{width:150px;height:2px;margin:2px auto 8px;
+  background:linear-gradient(90deg,transparent,var(--bronze),transparent);
+  background-size:200% 100%;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.brand{letter-spacing:6px;font-size:13px;color:var(--bronze2);font-weight:600}
+.brand small{display:block;letter-spacing:3px;color:var(--creme-dim);font-size:10px;margin-top:3px}
+
+/* letreiro em movimento com o bordão */
+.marquee{position:relative;z-index:2;overflow:hidden;border-top:1px solid var(--linha);
+  border-bottom:1px solid var(--linha);margin:14px 0 4px;padding:8px 0;background:rgba(29,26,21,.7)}
+.marquee-track{display:inline-block;white-space:nowrap;animation:scroll 26s linear infinite;
+  font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--bronze2);font-size:15px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:14px 14px 8px}
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:26px;margin:10px 2px 4px}
+.sub{color:var(--creme-dim);font-size:13px;margin:0 2px 14px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:linear-gradient(160deg,var(--carvao3),var(--carvao2));border:1px solid var(--linha);
+  border-radius:14px;padding:14px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 40%,rgba(230,200,135,.07) 50%,transparent 60%);
+  background-size:250% 100%;animation:shine 5s linear infinite;pointer-events:none}
+.card .label{font-size:11px;letter-spacing:2px;color:var(--bronze);text-transform:uppercase;font-weight:600}
+.card .value{font-family:"Playfair Display",Georgia,serif;font-size:27px;font-weight:700;margin-top:4px}
+.card .hint{font-size:12px;color:var(--creme-dim);margin-top:2px}
+.card.wide{grid-column:1/-1}
+
+.bar{height:10px;background:#0d0b09;border:1px solid var(--linha);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;border-radius:99px;width:0;
+  background:linear-gradient(90deg,var(--bronze-dim),var(--bronze),var(--bronze2));
+  background-size:200% 100%;animation:shine 2.4s linear infinite;transition:width 1s ease}
+.alert{border:1px solid var(--bronze-dim);background:rgba(201,163,92,.1);border-radius:14px;
+  padding:13px 14px;margin:12px 0;font-size:14px;line-height:1.45}
+.alert b{color:var(--bronze2)}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--bronze);letter-spacing:1px;font-size:11px;text-transform:uppercase;
+  padding:8px 6px;border-bottom:1px solid var(--linha)}
+td{padding:9px 6px;border-bottom:1px solid rgba(58,52,42,.55);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;border:1px solid var(--bronze-dim);
+  color:var(--bronze2);font-size:11px;font-weight:600;white-space:nowrap}
+.pill.ok{border-color:var(--verde);color:var(--verde)}
+.pill.wait{border-color:var(--creme-dim);color:var(--creme-dim)}
+
+form.card{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+form .full{grid-column:1/-1}
+label{font-size:11px;letter-spacing:1.5px;color:var(--bronze);text-transform:uppercase;font-weight:600;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;background:#0d0b09;border:1px solid var(--linha);border-radius:10px;
+  color:var(--creme);padding:11px 12px;font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--bronze)}
+.btn{grid-column:1/-1;background:linear-gradient(90deg,var(--bronze-dim),var(--bronze),var(--bronze2));
+  background-size:200% 100%;animation:shine 3s linear infinite;color:#171410;border:none;border-radius:12px;
+  padding:14px;font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.55}
+.ghost{background:none;border:1px solid var(--linha);color:var(--creme-dim);border-radius:10px;
+  padding:7px 12px;font-size:12px;cursor:pointer}
+.wa{color:var(--verde);text-decoration:none;font-weight:600;white-space:nowrap}
+.del{color:var(--vermelho);background:none;border:none;font-size:16px;cursor:pointer;padding:2px 6px}
+
+.chart{margin:6px 0 2px}
+.chart-row{display:grid;grid-template-columns:104px 1fr 76px;align-items:center;gap:9px;margin:9px 0;font-size:13px}
+.chart-row .bar{margin:0}
+.chart-row .amt{text-align:right;color:var(--bronze2);font-weight:600}
+
+.step{display:flex;gap:12px;align-items:flex-start}
+.step .n{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:900;color:transparent;
+  -webkit-text-stroke:1.2px var(--bronze);line-height:1;min-width:34px;text-align:center}
+.step select{width:auto;padding:7px 9px;font-size:13px;margin-top:8px}
+.jogada h3{font-family:"Playfair Display",Georgia,serif;font-size:19px;color:var(--bronze2);margin-bottom:5px}
+.jogada p{font-size:14px;line-height:1.5;color:var(--creme)}
+.jogada .meta{margin-top:9px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stack{display:grid;gap:10px}
+.empty{color:var(--creme-dim);text-align:center;padding:22px 10px;font-size:14px}
+
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;overflow-x:auto;
+  background:rgba(20,18,15,.94);backdrop-filter:blur(8px);border-top:1px solid var(--linha);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1 0 auto;background:none;border:none;color:var(--creme-dim);font-family:inherit;
+  font-size:11px;font-weight:600;letter-spacing:.5px;padding:7px 10px;border-radius:10px;cursor:pointer}
+nav button .ic{display:block;font-size:19px;margin-bottom:2px}
+nav button.on{color:var(--bronze2);background:rgba(201,163,92,.13)}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(16px);z-index:9;
+  background:var(--bronze);color:#171410;font-weight:700;padding:11px 18px;border-radius:99px;
+  opacity:0;pointer-events:none;transition:.3s;font-size:14px;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#loading{text-align:center;padding:60px 20px;color:var(--creme-dim)}
+.spin{width:44px;height:44px;margin:0 auto 16px;border-radius:50%;
+  border:3px solid var(--linha);border-top-color:var(--bronze);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.updated{text-align:center;color:var(--creme-dim);font-size:12px;margin:16px 0 4px}
 </style>
 </head>
 <body>
-  <div id="splash">
-    <img src="/app-icon.png" alt="TRÊSVINTE 320">
-    <h1>TRÊSVINTE</h1>
-    <p>Vista sua identidade. Encontre sua altitude.</p>
-    <button id="open" type="button">Abrir o app</button>
-    <p class="hint">Pra deixar na tela inicial com este ícone: três pontinhos do Chrome &gt; Adicionar à tela inicial.</p>
+<div class="big320">320</div>
+
+<header>
+  <div class="logo">320<span class="star">★</span></div>
+  <div class="logo-line"></div>
+  <div class="brand">TRÊSVINTE<small>THE LAST FLIGHT · FLUGHAUS → 320</small></div>
+</header>
+
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+<main>
+  <div id="loading"><div class="spin"></div>Carregando os números da 320…</div>
+  <div id="app" style="display:none">
+
+    <section class="view on" id="view-inicio">
+      <h2>Nossos números</h2>
+      <p class="sub">Filipenses 3:20 — “Nossa cidadania está nos céus.”</p>
+      <div class="grid" id="cards"></div>
+      <div id="goalAlert"></div>
+      <h2 style="margin-top:20px">Estoque atual</h2>
+      <p class="sub">Baixa sozinho a cada venda registrada.</p>
+      <div class="card"><div id="stockTable"></div></div>
+      <p class="updated" id="updated"></p>
+    </section>
+
+    <section class="view" id="view-vendas">
+      <h2>Vendas</h2>
+      <p class="sub">Registrou aqui, o estoque e os números atualizam pra todo mundo.</p>
+      <form class="card" id="saleForm">
+        <div><label>Data</label><input type="date" name="data"></div>
+        <div><label>Sócio vendedor</label>
+          <select name="socio"><option>Arthur</option><option>Daniel</option><option>Laura</option></select></div>
+        <div class="full"><label>Cliente</label><input name="cliente" placeholder="Nome do cliente"></div>
+        <div><label>Cor</label>
+          <select name="cor"><option>Preto</option><option>Azul-marinho</option><option>Verde</option><option>Off-white</option></select></div>
+        <div><label>Tamanho</label>
+          <select name="tamanho"><option>P</option><option>M</option><option>G</option><option>GG</option></select></div>
+        <div><label>Qtd</label><input type="number" name="qtd" value="1" min="1"></div>
+        <div><label>Valor (R$)</label><input type="number" name="valor" step="0.01" min="0" value="131.01" required></div>
+        <div><label>Origem</label>
+          <select name="origem"><option>Dentro do ciclo</option><option>Fora do ciclo</option><option>Igreja</option><option>Parente</option></select></div>
+        <div><label>Pagamento</label>
+          <select name="pagamento"><option value="">—</option><option>Pix</option><option>Cartão</option><option>Dinheiro</option><option>Transferência</option></select></div>
+        <div class="full"><label>Observações</label><input name="obs" placeholder="THE LAST FLIGHT"></div>
+        <button class="btn" type="submit">Registrar venda</button>
+      </form>
+      <div class="card"><div id="salesTable"></div></div>
+    </section>
+
+    <section class="view" id="view-clientes">
+      <h2>Clientes</h2>
+      <p class="sub">Cadastro com telefone, tamanho e origem — pra cuidar de quem veste a 320.</p>
+      <form class="card" id="clientForm">
+        <div class="full"><label>Nome</label><input name="nome" required placeholder="Nome do cliente"></div>
+        <div><label>Telefone / WhatsApp</label><input name="telefone" inputmode="tel" placeholder="(82) 9 9999-9999"></div>
+        <div><label>Tamanho que usa</label>
+          <select name="tamanho"><option>P</option><option selected>M</option><option>G</option><option>GG</option></select></div>
+        <div><label>Cor preferida</label>
+          <select name="cor"><option>Preto</option><option>Azul-marinho</option><option>Verde</option><option>Off-white</option></select></div>
+        <div><label>Origem</label>
+          <select name="origem"><option>Dentro do ciclo</option><option>Fora do ciclo</option><option>Igreja</option><option>Parente</option></select></div>
+        <div><label>Igreja / grupo</label><input name="igreja" placeholder="Ex.: Igreja Batista El Shaddai"></div>
+        <div><label>Cliente especial?</label>
+          <select name="especial"><option>Não</option><option>Sim</option></select></div>
+        <div class="full"><label>Observações</label><input name="obs" placeholder="Indica amigos, compra pra presentear…"></div>
+        <button class="btn" type="submit">Cadastrar cliente</button>
+      </form>
+      <div class="card"><div id="clientsTable"></div></div>
+    </section>
+
+    <section class="view" id="view-especiais">
+      <h2>Clientes Especiais ★</h2>
+      <p class="sub">Quem veste, indica e vira embaixador da marca.</p>
+      <div class="card"><div id="specialTable"></div></div>
+    </section>
+
+
+    <section class="view" id="view-socios">
+      <h2>Sócios</h2>
+      <p class="sub">Os três fundadores da TRÊSVINTE — contato, função e participação de cada um.</p>
+      <div class="stack" id="partners"></div>
+    </section>
+
+    <section class="view" id="view-fornecedores">
+      <h2>Fornecedores</h2>
+      <p class="sub">Peça lisa, DTF, vetorização — quem faz a 320 acontecer.</p>
+      <div class="stack" id="suppliers"></div>
+      <h2 style="margin-top:20px">Novo fornecedor</h2>
+      <form class="card" id="supplierForm">
+        <div><label>Tipo</label><input name="tipo" required placeholder="Ex.: Peça lisa"></div>
+        <div><label>Nome</label><input name="nome" placeholder="Nome / empresa"></div>
+        <div><label>Contato</label><input name="contato" placeholder="Pessoa de contato"></div>
+        <div><label>Telefone / WhatsApp</label><input name="telefone" inputmode="tel"></div>
+        <div><label>Preço (R$)</label><input type="number" name="preco" step="0.01" min="0"></div>
+        <div><label>Prazo</label><input name="prazo" placeholder="Ex.: 5 dias úteis"></div>
+        <div class="full"><label>Observações</label><input name="obs"></div>
+        <button class="btn" type="submit">Adicionar fornecedor</button>
+      </form>
+    </section>
+
+    <section class="view" id="view-graficos">
+      <h2>Gráficos</h2>
+      <p class="sub">O funcionamento da TRÊSVINTE em imagem.</p>
+      <div class="stack">
+        <div class="card"><div class="label">Receita acumulada × investimento</div><div id="chartCumulative"></div></div>
+        <div class="card"><div class="label">Receita por sócio</div><div class="chart" id="chartPartner"></div></div>
+        <div class="card"><div class="label">Peças vendidas por cor</div><div class="chart" id="chartColor"></div></div>
+        <div class="card"><div class="label">Estoque atual por cor</div><div class="chart" id="chartStock"></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-instagram">
+      <h2>Instagram — primeira postagem</h2>
+      <p class="sub">@tresvinte.br · lançamento JAN. 2027 · Laura lidera o criativo.</p>
+      <div class="stack" id="instaSteps"></div>
+    </section>
+
+    <section class="view" id="view-jogadas">
+      <h2>Jogadas de Mestre</h2>
+      <p class="sub">Direções criativas pra garantir o excelente funcionamento da TRÊSVINTE.</p>
+      <div class="stack" id="jogadas"></div>
+      <h2 style="margin-top:20px">Nova jogada</h2>
+      <form class="card" id="jogadaForm">
+        <div class="full"><label>Jogada</label><input name="titulo" required placeholder="Nome da jogada"></div>
+        <div class="full"><label>Como executar</label><textarea name="como" rows="3"></textarea></div>
+        <div><label>Responsável</label>
+          <select name="responsavel"><option>Todos</option><option>Arthur</option><option>Daniel</option><option>Laura</option></select></div>
+        <div><label>Status</label>
+          <select name="status"><option>Pendente</option><option>Ativa</option><option>Concluída</option></select></div>
+        <button class="btn" type="submit">Adicionar jogada</button>
+      </form>
+    </section>
+
   </div>
-  <iframe id="frame" title="TRÊSVINTE 320 — App Compartilhado" allow="clipboard-write"></iframe>
+</main>
+
+<nav id="nav">
+  <button data-view="inicio" class="on"><span class="ic">✦</span>Início</button>
+  <button data-view="vendas"><span class="ic">◈</span>Vendas</button>
+  <button data-view="clientes"><span class="ic">◎</span>Clientes</button>
+  <button data-view="especiais"><span class="ic">★</span>Especiais</button>
+  <button data-view="socios"><span class="ic">◆</span>Sócios</button>
+  <button data-view="fornecedores"><span class="ic">⬢</span>Fornec.</button>
+  <button data-view="graficos"><span class="ic">▥</span>Gráficos</button>
+  <button data-view="instagram"><span class="ic">▣</span>Instagram</button>
+  <button data-view="jogadas"><span class="ic">♞</span>Jogadas</button>
+</nav>
+
+<div id="toast"></div>
 <script>
-  var APP = 'https://script.google.com/macros/s/AKfycbzeEgIvBp5X4BEP2lvLxMP3fuebh2yRUEVvrmZXGA8RPS0pnp61kogoqi6X5E7HBg0F/exec';
-  function openApp() {
-    var f = document.getElementById('frame');
-    if (!f.src) f.src = APP;
-    f.style.display = 'block';
-    document.getElementById('splash').style.display = 'none';
-  }
-  document.getElementById('open').addEventListener('click', openApp);
-  // Entra direto no app, dentro desta página, em tela cheia.
-  openApp();
+var DATA = null;
+var $ = function (id) { return document.getElementById(id); };
+var brl = function (v) {
+  return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+};
+var num = function (v) {
+  var s = String(v == null ? '' : v).replace(/[R$\s%]/g, '');
+  if (s.indexOf(',') > -1) s = s.replace(/\./g, '').replace(',', '.');
+  var n = parseFloat(s); return isNaN(n) ? 0 : n;
+};
+var esc = function (s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+};
+function toast(msg) {
+  var t = $('toast'); t.textContent = msg; t.className = 'on';
+  setTimeout(function () { t.className = ''; }, 2600);
+}
+
+/* letreiro */
+(function () {
+  var frase = 'Vista sua identidade. Encontre sua altitude. ✦ Filipenses 3:20 ✦ TRUST IN THE LORD — PROVERBS 3:5 ✦ THE LAST FLIGHT ✦ ';
+  $('marquee').textContent = frase + frase;
+})();
+
+/* navegação */
+$('nav').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('nav button').forEach(function (x) { x.classList.remove('on'); });
+  document.querySelectorAll('.view').forEach(function (x) { x.classList.remove('on'); });
+  b.classList.add('on');
+  $('view-' + b.dataset.view).classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ponte com o Apps Script (com dados de demonstração fora dele) */
+var EXEC = 'https://script.google.com/macros/s/AKfycbzeEgIvBp5X4BEP2lvLxMP3fuebh2yRUEVvrmZXGA8RPS0pnp61kogoqi6X5E7HBg0F/exec';
+function call(fn, args, done) {
+  var cb = 'cb' + Date.now() + Math.floor(Math.random() * 1e6);
+  var s = document.createElement('script');
+  var timer = setTimeout(function () { cleanup(); toast('Sem resposta do app. Confere a internet e tenta de novo.'); }, 30000);
+  function cleanup() { clearTimeout(timer); delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
+  window[cb] = function (data) {
+    cleanup();
+    if (data && data.erro) { toast('Erro: ' + data.erro); return; }
+    done(data);
+  };
+  s.onerror = function () { cleanup(); toast('Erro ao falar com o app. Tenta de novo.'); };
+  s.src = EXEC + '?action=' + encodeURIComponent(fn)
+    + '&args=' + encodeURIComponent(JSON.stringify(args || []))
+    + '&callback=' + cb;
+  document.head.appendChild(s);
+}
+function refresh(data, msg) { DATA = data; render(); if (msg) toast(msg); }
+
+function bar(pct) {
+  pct = Math.max(0, Math.min(100, pct || 0));
+  return '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+}
+
+function render() {
+  var n = DATA.numeros;
+  var pctInv = n.investimento ? n.recebido / n.investimento * 100 : 0;
+  var pctMeta = n.metaReceita ? n.recebido / n.metaReceita * 100 : 0;
+  $('cards').innerHTML =
+    card('Recebido em vendas', brl(n.recebido), n.pecasVendidas + ' peças vendidas') +
+    card('Falta recuperar', brl(n.faltaRecuperar), 'do investimento de ' + brl(n.investimento)) +
+    '<div class="card wide"><div class="label">Recuperação do investimento</div>' +
+      '<div class="value serif">' + pctInv.toFixed(1).replace('.', ',') + '%</div>' + bar(pctInv) +
+      '<div class="hint">' + brl(n.recebido) + ' de ' + brl(n.investimento) + ' · custo por peça ' + brl(n.custoPeca) + '</div></div>' +
+    card('Estoque atual', n.estoqueAtual + ' peças', 'de 24 da coleção') +
+    card('Preço da camiseta', brl(n.preco), 'com LASTFLIGHT5: ' + brl(n.precoCupom) + ' · kit 2: ' + brl(n.kit)) +
+    '<div class="card wide"><div class="label">Meta de receita — dez/2026</div>' +
+      '<div class="value serif">' + brl(n.recebido) + ' <span style="font-size:16px;color:var(--creme-dim)">/ ' + brl(n.metaReceita) + '</span></div>' +
+      bar(pctMeta) + '<div class="hint">Faltam ' + brl(n.faltaMetaReceita) + '</div></div>';
+
+  var faltam = Math.max(0, n.metaVendas - n.pecasVendidas);
+  $('goalAlert').innerHTML = faltam > 0
+    ? '<div class="alert">🎯 Meta de <b>' + n.metaVendas + ' vendas até 17/12/2026</b>: faltam <b>' + faltam +
+      '</b>' + (n.foraDoCiclo < 1 ? ' — e precisa ser <b>fora do ciclo</b> (social, igreja e parentes não contam pra essa).' : '.') + '</div>'
+    : '<div class="alert">🏆 Meta de ' + n.metaVendas + ' vendas batida' +
+      (n.foraDoCiclo >= 1 ? ', com venda fora do ciclo. Altitude alcançada!' : ' — mas ainda falta a venda fora do ciclo.') + '</div>';
+
+  $('updated').textContent = 'Atualizado em ' + (DATA.atualizadoEm || '') + ' · dados compartilhados entre Arthur, Daniel e Laura';
+
+  /* estoque */
+  var st = '<table><tr><th>Cor</th><th>P</th><th>M</th><th>G</th><th>GG</th><th>Total</th></tr>';
+  DATA.estoque.forEach(function (r) {
+    st += '<tr><td>' + esc(r['Cor']) + '</td><td>' + esc(r['Atual P']) + '</td><td>' + esc(r['Atual M']) +
+      '</td><td>' + esc(r['Atual G']) + '</td><td>' + esc(r['Atual GG']) + '</td><td><b>' + esc(r['Atual total']) + '</b></td></tr>';
+  });
+  $('stockTable').innerHTML = st + '</table>';
+
+  renderSales(); renderClients(); renderSuppliers(); renderPartners();
+  renderCharts(); renderInstagram(); renderJogadas();
+}
+function card(label, value, hint) {
+  return '<div class="card"><div class="label">' + label + '</div><div class="value serif">' +
+    value + '</div><div class="hint">' + hint + '</div></div>';
+}
+
+function renderSales() {
+  if (!DATA.vendas.length) { $('salesTable').innerHTML = '<div class="empty">Nenhuma venda registrada ainda.</div>'; return; }
+  var h = '<table><tr><th>Data</th><th>Peça</th><th>Sócio</th><th>Valor</th><th></th></tr>';
+  DATA.vendas.slice().reverse().forEach(function (v) {
+    h += '<tr><td>' + esc(v['Data']) + '<br><span class="pill">' + esc(v['Origem']) + '</span></td>' +
+      '<td>' + esc(v['Cor']) + ' · ' + esc(v['Tamanho']) + (num(v['Qtd']) > 1 ? ' ×' + esc(v['Qtd']) : '') +
+      (v['Cliente'] ? '<br>' + esc(v['Cliente']) : '') + '</td>' +
+      '<td>' + esc(v['Sócio vendedor']) + '</td><td><b>' + brl(num(v['Valor (R$)'])) + '</b></td>' +
+      '<td><button class="del" title="Excluir" onclick="delSale(' + v._row + ')">✕</button></td></tr>';
+  });
+  $('salesTable').innerHTML = h + '</table>';
+}
+function delSale(row) {
+  if (!confirm('Excluir esta venda? O estoque volta automaticamente.')) return;
+  call('deleteSale', [row], function (d) { refresh(d, 'Venda excluída'); });
+}
+
+function clientRow(c) {
+  var tel = String(c['Telefone / WhatsApp'] || '').replace(/\D/g, '');
+  var wa = tel ? '<a class="wa" target="_blank" href="https://wa.me/' + (tel.length <= 11 ? '55' + tel : tel) + '">WhatsApp ↗</a>' : '';
+  return '<tr><td><b>' + esc(c['Nome']) + '</b>' +
+    (c['Especial'] === 'Sim' ? ' <span class="pill">★ especial</span>' : '') +
+    '<br>' + esc(c['Telefone / WhatsApp']) + ' ' + wa +
+    (c['Igreja / grupo'] ? '<br>' + esc(c['Igreja / grupo']) : '') +
+    (c['Observações'] ? '<br><i>' + esc(c['Observações']) + '</i>' : '') + '</td>' +
+    '<td>' + esc(c['Tamanho']) + '<br>' + esc(c['Cor preferida']) + '<br><span class="pill">' + esc(c['Origem']) + '</span></td>' +
+    '<td><button class="ghost" onclick="toggleSpecial(' + c._row + ')">' +
+    (c['Especial'] === 'Sim' ? 'Tirar ★' : 'Marcar ★') + '</button><br>' +
+    '<button class="del" title="Excluir" onclick="delClient(' + c._row + ')">✕</button></td></tr>';
+}
+function renderClients() {
+  var head = '<table><tr><th>Cliente</th><th>Tam / cor</th><th></th></tr>';
+  $('clientsTable').innerHTML = DATA.clientes.length
+    ? head + DATA.clientes.map(clientRow).join('') + '</table>'
+    : '<div class="empty">Nenhum cliente cadastrado ainda.<br>Quem comprou as 4 primeiras peças merece entrar aqui. ★</div>';
+  var esp = DATA.clientes.filter(function (c) { return c['Especial'] === 'Sim'; });
+  $('specialTable').innerHTML = esp.length
+    ? head + esp.map(clientRow).join('') + '</table>'
+    : '<div class="empty">Nenhum cliente especial ainda.<br>Marque ★ em Clientes quem indica e veste a marca.</div>';
+}
+function findClient(row) {
+  return DATA.clientes.filter(function (c) { return c._row === row; })[0];
+}
+function toggleSpecial(row) {
+  var c = findClient(row); if (!c) return;
+  call('updateClient', [row, {
+    nome: c['Nome'], telefone: c['Telefone / WhatsApp'], tamanho: c['Tamanho'],
+    cor: c['Cor preferida'], origem: c['Origem'], igreja: c['Igreja / grupo'],
+    especial: c['Especial'] === 'Sim' ? 'Não' : 'Sim', obs: c['Observações'],
+    ultimaCompra: c['Última compra'], total: num(c['Total comprado (R$)'])
+  }], function (d) { refresh(d, 'Cliente atualizado ★'); });
+}
+function delClient(row) {
+  if (!confirm('Excluir este cliente do cadastro?')) return;
+  call('deleteClient', [row], function (d) { refresh(d, 'Cliente excluído'); });
+}
+
+function renderSuppliers() {
+  $('suppliers').innerHTML = DATA.fornecedores.map(function (f) {
+    var tel = String(f['Telefone / WhatsApp'] || '').replace(/\D/g, '');
+    return '<div class="card"><div class="label">' + esc(f['Tipo']) + '</div>' +
+      '<div class="value serif" style="font-size:21px">' + esc(f['Nome'] || 'A completar') + '</div>' +
+      '<div class="hint">' +
+      (f['Contato'] ? esc(f['Contato']) + ' · ' : '') +
+      (f['Telefone / WhatsApp'] ? esc(f['Telefone / WhatsApp']) + ' ' : '') +
+      (tel ? '<a class="wa" target="_blank" href="https://wa.me/' + (tel.length <= 11 ? '55' + tel : tel) + '">WhatsApp ↗</a>' : '') +
+      '<br>Preço: <b>' + (f['Preço'] ? brl(num(f['Preço'])) : '—') + '</b>' +
+      (f['Prazo'] ? ' · Prazo: ' + esc(f['Prazo']) : '') +
+      (f['Observações'] ? '<br>' + esc(f['Observações']) : '') + '</div>' +
+      '<button class="ghost" style="margin-top:10px" onclick="editSupplier(' + f._row + ')">Editar</button></div>';
+  }).join('') || '<div class="card empty">Nenhum fornecedor ainda.</div>';
+}
+function editSupplier(row) {
+  var f = DATA.fornecedores.filter(function (x) { return x._row === row; })[0]; if (!f) return;
+  var nome = prompt('Nome / empresa do fornecedor:', f['Nome'] || ''); if (nome === null) return;
+  var contato = prompt('Pessoa de contato:', f['Contato'] || ''); if (contato === null) return;
+  var tel = prompt('Telefone / WhatsApp:', f['Telefone / WhatsApp'] || ''); if (tel === null) return;
+  var preco = prompt('Preço (R$):', f['Preço'] ? num(f['Preço']) : ''); if (preco === null) return;
+  var prazo = prompt('Prazo:', f['Prazo'] || ''); if (prazo === null) return;
+  call('updateSupplier', [row, {
+    tipo: f['Tipo'], nome: nome, contato: contato, telefone: tel,
+    preco: preco === '' ? '' : num(preco), prazo: prazo, obs: f['Observações']
+  }], function (d) { refresh(d, 'Fornecedor atualizado'); });
+}
+
+function bars(el, items, fmt) {
+  var max = Math.max.apply(null, items.map(function (i) { return i.v; }).concat([1]));
+  $(el).innerHTML = items.map(function (i) {
+    return '<div class="chart-row"><span>' + esc(i.k) + '</span>' + bar(i.v / max * 100) +
+      '<span class="amt">' + fmt(i.v) + '</span></div>';
+  }).join('');
+}
+
+function renderPartners() {
+  var el = $('partners'); if (!el) return;
+  var list = (DATA && DATA.socios) || [];
+  el.innerHTML = list.length ? list.map(function (p) {
+    var tel = String(p['Telefone / WhatsApp'] || '').replace(/\D/g, '');
+    var wa = tel ? '<a class="btn ghost" target="_blank" href="https://wa.me/55' + tel + '">WhatsApp</a>' : '';
+    return '<div class="card"><div class="label">' + esc(p['Participação'] || '') + ' · ' + esc(p['Função na TRÊSVINTE'] || '') + '</div>'
+      + '<h3 style="margin:4px 0">' + esc(p['Nome'] || '') + '</h3>'
+      + '<p class="sub">' + [p['Telefone / WhatsApp'], p['E-mail'], p['Instagram'],
+          (p['Tamanho'] ? 'Veste ' + p['Tamanho'] : ''), p['Cor preferida'],
+          (p['Aniversário'] ? 'Aniversário: ' + p['Aniversário'] : ''), p['Observações']]
+          .filter(Boolean).map(esc).join(' · ') + '</p>'
+      + '<div style="display:flex;gap:8px">' + wa
+      + '<button class="btn ghost" onclick="editPartner(' + p._row + ')">Editar cadastro</button></div></div>';
+  }).join('') : '<div class="card"><p class="sub">Nenhum sócio cadastrado ainda.</p></div>';
+}
+function editPartner(row) {
+  var p = ((DATA && DATA.socios) || []).filter(function (x) { return x._row === row; })[0];
+  if (!p) return;
+  var nome = prompt('Nome', p['Nome'] || ''); if (nome === null) return;
+  var telefone = prompt('Telefone / WhatsApp', p['Telefone / WhatsApp'] || ''); if (telefone === null) return;
+  var email = prompt('E-mail', p['E-mail'] || ''); if (email === null) return;
+  var funcao = prompt('Função na TRÊSVINTE', p['Função na TRÊSVINTE'] || ''); if (funcao === null) return;
+  var participacao = prompt('Participação', p['Participação'] || '33,33%'); if (participacao === null) return;
+  var tamanho = prompt('Tamanho que veste', p['Tamanho'] || ''); if (tamanho === null) return;
+  var cor = prompt('Cor preferida', p['Cor preferida'] || ''); if (cor === null) return;
+  var instagram = prompt('Instagram', p['Instagram'] || ''); if (instagram === null) return;
+  var aniversario = prompt('Aniversário', p['Aniversário'] || ''); if (aniversario === null) return;
+  var obs = prompt('Observações', p['Observações'] || ''); if (obs === null) return;
+  call('updatePartner', [row, { nome: nome, telefone: telefone, email: email, funcao: funcao,
+    participacao: participacao, tamanho: tamanho, cor: cor, instagram: instagram,
+    aniversario: aniversario, obs: obs }],
+    function (d) { refresh(d, 'Cadastro do sócio atualizado ✦'); });
+}
+
+function renderCharts() {
+  var porSocio = {}, porCor = {};
+  DATA.vendas.forEach(function (v) {
+    porSocio[v['Sócio vendedor']] = (porSocio[v['Sócio vendedor']] || 0) + num(v['Valor (R$)']);
+    porCor[v['Cor']] = (porCor[v['Cor']] || 0) + (num(v['Qtd']) || 1);
+  });
+  bars('chartPartner', ['Arthur', 'Daniel', 'Laura'].map(function (s) {
+    return { k: s, v: porSocio[s] || 0 };
+  }), brl);
+  bars('chartColor', ['Preto', 'Azul-marinho', 'Verde', 'Off-white'].map(function (c) {
+    return { k: c, v: porCor[c] || 0 };
+  }), function (v) { return v + ' pç'; });
+  bars('chartStock', DATA.estoque.filter(function (r) { return r['Cor'] !== 'TOTAL'; })
+    .map(function (r) { return { k: r['Cor'], v: num(r['Atual total']) }; }),
+    function (v) { return v + ' pç'; });
+
+  /* receita acumulada (linha SVG) × investimento (tracejado) */
+  var vendas = DATA.vendas.slice().sort(function (a, b) {
+    return String(a['Data']).split('/').reverse().join('') <
+           String(b['Data']).split('/').reverse().join('') ? -1 : 1;
+  });
+  var inv = DATA.numeros.investimento || 1001, acc = 0, pts = ['0,110'];
+  vendas.forEach(function (v, i) {
+    acc += num(v['Valor (R$)']);
+    var x = vendas.length > 1 ? 20 + i * (300 / (vendas.length - 1 || 1)) : 170;
+    pts.push(x.toFixed(0) + ',' + (110 - acc / inv * 95).toFixed(1));
+  });
+  $('chartCumulative').innerHTML =
+    '<svg viewBox="0 0 340 130" style="width:100%;margin-top:8px">' +
+    '<line x1="0" y1="15" x2="340" y2="15" stroke="#8a7142" stroke-dasharray="5 5"/>' +
+    '<text x="4" y="11" fill="#b8ab90" font-size="10">investimento ' + brl(inv) + '</text>' +
+    '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#c9a35c" stroke-width="3" stroke-linejoin="round"/>' +
+    '<text x="4" y="126" fill="#b8ab90" font-size="10">recebido: ' + brl(acc) +
+    ' (' + (acc / inv * 100).toFixed(1).replace('.', ',') + '%)</text></svg>';
+}
+
+function statusPill(s) {
+  var cls = /conclu|feito|ativa/i.test(s) ? 'ok' : (/andamento/i.test(s) ? '' : 'wait');
+  return '<span class="pill ' + cls + '">' + esc(s) + '</span>';
+}
+function renderInstagram() {
+  $('instaSteps').innerHTML = DATA.instagram.map(function (p) {
+    return '<div class="card step"><div class="n">' + esc(p['Passo']) + '</div><div style="flex:1">' +
+      '<b>' + esc(p['O que fazer']) + '</b><div class="hint" style="margin-top:3px">' +
+      esc(p['Responsável']) + (p['Prazo / observação'] ? ' · ' + esc(p['Prazo / observação']) : '') + '</div>' +
+      '<select onchange="instaStatus(' + p._row + ', this.value)">' +
+      ['Pendente', 'Em andamento', 'Concluído'].map(function (s) {
+        return '<option' + (p['Status'] === s ? ' selected' : '') + '>' + s + '</option>';
+      }).join('') + '</select> ' + statusPill(p['Status']) + '</div></div>';
+  }).join('');
+}
+function instaStatus(row, status) {
+  call('updateInstagramStatus', [row, status], function (d) { refresh(d, 'Passo atualizado'); });
+}
+
+function renderJogadas() {
+  $('jogadas').innerHTML = DATA.jogadas.map(function (j) {
+    return '<div class="card jogada"><h3>♞ ' + esc(j['Jogada de Mestre']) + '</h3>' +
+      '<p>' + esc(j['Como executar']) + '</p>' +
+      '<div class="meta"><span class="pill">' + esc(j['Responsável']) + '</span>' + statusPill(j['Status']) +
+      '<button class="ghost" onclick="editJogada(' + j._row + ')">Editar</button></div></div>';
+  }).join('');
+}
+function editJogada(row) {
+  var j = DATA.jogadas.filter(function (x) { return x._row === row; })[0]; if (!j) return;
+  var titulo = prompt('Jogada de Mestre:', j['Jogada de Mestre']); if (titulo === null) return;
+  var como = prompt('Como executar:', j['Como executar']); if (como === null) return;
+  var status = prompt('Status (Ativa / Pendente / Concluída):', j['Status']); if (status === null) return;
+  call('updateJogada', [row, { titulo: titulo, como: como, responsavel: j['Responsável'], status: status }],
+    function (d) { refresh(d, 'Jogada atualizada ♞'); });
+}
+
+/* formulários */
+function formData(form) {
+  var o = {}; new FormData(form).forEach(function (v, k) { o[k] = v; }); return o;
+}
+function submit(id, fn, build, msg) {
+  $(id).addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = e.target.querySelector('.btn'); btn.disabled = true;
+    call(fn, [build(formData(e.target))], function (d) {
+      btn.disabled = false; e.target.reset(); refresh(d, msg);
+    });
+  });
+}
+submit('saleForm', 'addSale', function (f) {
+  return {
+    data: f.data ? f.data.split('-').reverse().join('/') : '',
+    cliente: f.cliente, socio: f.socio, cor: f.cor, tamanho: f.tamanho,
+    qtd: num(f.qtd) || 1, valor: num(f.valor), origem: f.origem,
+    pagamento: f.pagamento, status: 'Concluída', obs: f.obs || 'THE LAST FLIGHT'
+  };
+}, 'Venda registrada! ✦');
+submit('clientForm', 'addClient', function (f) {
+  return { nome: f.nome, telefone: f.telefone, tamanho: f.tamanho, cor: f.cor,
+           origem: f.origem, igreja: f.igreja, especial: f.especial, obs: f.obs,
+           ultimaCompra: '', total: 0 };
+}, 'Cliente cadastrado ◎');
+submit('supplierForm', 'addSupplier', function (f) {
+  return { tipo: f.tipo, nome: f.nome, contato: f.contato, telefone: f.telefone,
+           preco: f.preco === '' ? '' : num(f.preco), prazo: f.prazo, obs: f.obs };
+}, 'Fornecedor adicionado');
+submit('jogadaForm', 'addJogada', function (f) {
+  return { titulo: f.titulo, como: f.como, responsavel: f.responsavel, status: f.status };
+}, 'Jogada adicionada ♞');
+
+/* dados de demonstração — só aparecem fora do Apps Script (teste local) */
+var DEMO = {
+  numeros: { investimento: 1001, custoPeca: 41.71, preco: 137.90, kit: 252.90, precoCupom: 131.01,
+    recebido: 486.50, faltaRecuperar: 514.50, pecasVendidas: 4, estoqueAtual: 20,
+    metaReceita: 1000, faltaMetaReceita: 513.50, metaVendas: 5, foraDoCiclo: 0 },
+  vendas: [
+    { _row: 2, 'Data': '10/12/2026', 'Cliente': '', 'Sócio vendedor': 'Arthur', 'Cor': 'Verde', 'Tamanho': 'P', 'Qtd': '1', 'Valor (R$)': 'R$ 131,01', 'Origem': 'Dentro do ciclo' },
+    { _row: 3, 'Data': '10/12/2026', 'Cliente': '', 'Sócio vendedor': 'Daniel', 'Cor': 'Verde', 'Tamanho': 'P', 'Qtd': '1', 'Valor (R$)': 'R$ 112,24', 'Origem': 'Dentro do ciclo' },
+    { _row: 4, 'Data': '10/12/2026', 'Cliente': '', 'Sócio vendedor': 'Laura', 'Cor': 'Verde', 'Tamanho': 'GG', 'Qtd': '1', 'Valor (R$)': 'R$ 112,25', 'Origem': 'Dentro do ciclo' },
+    { _row: 5, 'Data': '14/12/2026', 'Cliente': '', 'Sócio vendedor': 'Arthur', 'Cor': 'Preto', 'Tamanho': 'P', 'Qtd': '1', 'Valor (R$)': 'R$ 131,00', 'Origem': 'Dentro do ciclo' }
+  ],
+  clientes: [], socios: [], fornecedores: [
+    { _row: 2, 'Tipo': 'Peça lisa (camiseta)', 'Nome': '', 'Preço': 'R$ 38,00', 'Observações': 'Vocês recebem, estampam e vendem' },
+    { _row: 3, 'Tipo': 'DTF', 'Nome': '', 'Preço': 'R$ 49,00', 'Observações': 'R$ 49 por metro' },
+    { _row: 4, 'Tipo': 'Vetorização da arte', 'Nome': '', 'Preço': 'R$ 40,00', 'Observações': '' }
+  ],
+  estoque: [
+    { 'Cor': 'Preto', 'Atual P': '1', 'Atual M': '4', 'Atual G': '3', 'Atual GG': '2', 'Atual total': '10' },
+    { 'Cor': 'Azul-marinho', 'Atual P': '1', 'Atual M': '1', 'Atual G': '1', 'Atual GG': '1', 'Atual total': '4' },
+    { 'Cor': 'Verde', 'Atual P': '1', 'Atual M': '3', 'Atual G': '0', 'Atual GG': '1', 'Atual total': '5' },
+    { 'Cor': 'Off-white', 'Atual P': '0', 'Atual M': '0', 'Atual G': '0', 'Atual GG': '1', 'Atual total': '1' },
+    { 'Cor': 'TOTAL', 'Atual P': '3', 'Atual M': '8', 'Atual G': '4', 'Atual GG': '5', 'Atual total': '20' }
+  ],
+  instagram: [
+    { _row: 2, 'Passo': '1', 'O que fazer': 'Estruturar o perfil @tresvinte.br', 'Responsável': 'Laura', 'Status': 'Em andamento', 'Prazo / observação': 'JAN. 2027' },
+    { _row: 3, 'Passo': '2', 'O que fazer': "Carrossel 'Quem somos nós' — primeira postagem", 'Responsável': 'Laura', 'Status': 'Em andamento', 'Prazo / observação': '' },
+    { _row: 4, 'Passo': '3', 'O que fazer': 'Vídeo de propósito', 'Responsável': 'Arthur, Daniel e Laura', 'Status': 'Pendente', 'Prazo / observação': '' },
+    { _row: 5, 'Passo': '4', 'O que fazer': 'Vídeo TalkTalk — reflexão de fim de ano', 'Responsável': 'Arthur, Daniel e Laura', 'Status': 'Pendente', 'Prazo / observação': '' },
+    { _row: 6, 'Passo': '5', 'O que fazer': 'Lançamento oficial da 320', 'Responsável': 'Arthur, Daniel e Laura', 'Status': 'Pendente', 'Prazo / observação': 'jan. 2027' }
+  ],
+  jogadas: [
+    { _row: 2, 'Jogada de Mestre': 'Identidade antes do produto', 'Como executar': 'Toda peça de conteúdo reforça Filipenses 3:20.', 'Responsável': 'Laura', 'Status': 'Ativa' },
+    { _row: 3, 'Jogada de Mestre': 'Os três rostos da marca', 'Como executar': 'Arthur, Daniel e Laura juntos no perfil principal.', 'Responsável': 'Todos', 'Status': 'Ativa' }
+  ],
+  atualizadoEm: 'demonstração local'
+};
+
+call('getData', [], function (d) {
+  DATA = d;
+  $('loading').style.display = 'none';
+  $('app').style.display = 'block';
+  render();
+});
 </script>
 </body>
 </html>
